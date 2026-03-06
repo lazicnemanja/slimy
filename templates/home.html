@@ -1,0 +1,23 @@
+{{define "home.html"}}
+<!DOCTYPE html>
+<html lang="en">
+{{template "head" .}}
+<body>
+{{template "toggle" .}}
+<main class="main">
+    <article class="card">
+        <h1 class="title">Nemanja Lazić</h1>
+        <p>Software engineer from Serbia focused on web technologies.</p>
+        <p>Interested in programming, low-level systems, web sec, synthesizers, and music production.</p>
+        <div class="links">
+            <a href="">LinkedIn</a>
+            <a href="">GitHub</a>
+            <a href="/en/blog/">Blog</a>
+            <a href="/projects/">Projects</a>
+        </div>
+    </article>
+</main>
+{{template "scripts" .}}
+</body>
+</html>
+{{end}}

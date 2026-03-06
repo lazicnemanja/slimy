@@ -1,0 +1,38 @@
+{{define "blog-index.html"}}
+<!DOCTYPE html>
+<html lang="{{.Lang}}">
+{{template "head" .}}
+<body>
+<div class="top-menu">
+    {{template "toggle" .}}
+    {{template "lang-switcher" .}}
+</div>
+<main class="post">
+    <a href="/" class="post-back">← Back</a>
+
+    {{if .Category}}
+    <h1 class="post-title" style="margin-bottom: 2.5rem;">
+        Blog / <span style="opacity: 0.4;">{{.Category}}</span>
+    </h1>
+    {{else}}
+    <h1 class="post-title" style="margin-bottom: 2.5rem;">Blog</h1>
+    {{end}}
+
+    <ul class="post-list">
+        {{range .Posts}}
+        <li>
+            <a href="/{{$.Lang}}/blog/{{.Slug}}/">{{.Title}}</a>
+            <span class="post-list-meta">
+                {{if .Category}}
+                <a href="/{{$.Lang}}/blog/category/{{.Category}}/" class="post-tag">{{.Category}}</a>
+                {{end}}
+                <time>{{.DateStr}}</time>
+            </span>
+        </li>
+        {{end}}
+    </ul>
+</main>
+{{template "scripts" .}}
+</body>
+</html>
+{{end}}

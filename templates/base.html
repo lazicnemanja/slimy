@@ -1,0 +1,57 @@
+{{define "head"}}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{.Title}}</title>
+    <script>
+        const darkModeMql = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+        let systemTheme = (darkModeMql && darkModeMql.matches) ? 'dark' : 'light';
+        document.documentElement.dataset.theme = localStorage.getItem('theme') || systemTheme;
+    </script>
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+{{end}}
+
+{{define "toggle"}}
+<button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+    <span class="t-light">light</span>
+    <span class="sep">|</span>
+    <span class="t-dark">dark</span>
+</button>
+{{end}}
+
+{{define "lang-switcher"}}
+{{if .LangLinks}}
+<nav class="lang-switcher">
+    {{range $i, $l := .LangLinks}}
+    {{if $i}}<span class="lang-sep">|</span>{{end}}
+    {{if $l.URL}}<a href="{{$l.URL}}" class="lang-link">{{$l.Code}}</a>{{else}}<span class="lang-current">{{$l.Code}}</span>{{end}}
+    {{end}}
+</nav>
+{{end}}
+{{end}}
+
+{{define "scripts"}}
+<script>
+    const toggle = document.getElementById('theme-toggle');
+    toggle.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem('theme', next);
+    });
+
+    document.querySelectorAll('.post-body pre').forEach(function(pre) {
+        const btn = document.createElement('button');
+        btn.className = 'copy-btn';
+        btn.textContent = 'copy';
+        pre.appendChild(btn);
+        btn.addEventListener('click', function() {
+            const code = pre.querySelector('code');
+            navigator.clipboard.writeText(code ? code.textContent : pre.textContent).then(function() {
+                btn.textContent = 'copied';
+                setTimeout(function() { btn.textContent = 'copy'; }, 1500);
+            });
+        });
+    });
+</script>
+{{end}}

@@ -1,0 +1,35 @@
+{{define "project.html"}}
+<!DOCTYPE html>
+<html lang="en">
+{{template "head" .}}
+<body>
+{{template "toggle" .}}
+<article class="post">
+    <a href="/projects/" class="post-back">← Projects</a>
+
+    <header class="post-header">
+        <h1 class="post-title">{{.Project.Title}}</h1>
+        {{if .Project.Description}}
+        <p class="post-description">{{.Project.Description}}</p>
+        {{end}}
+        <div class="post-meta">
+            {{range .Project.Tags}}
+            <span class="post-tag">{{.}}</span>
+            {{end}}
+            {{if .Project.GitHub}}
+            <a href="{{.Project.GitHub}}" class="post-link" target="_blank" rel="noopener">GitHub ↗</a>
+            {{end}}
+            {{if .Project.Link}}
+            <a href="{{.Project.Link}}" class="post-link" target="_blank" rel="noopener">Website ↗</a>
+            {{end}}
+        </div>
+    </header>
+
+    <div class="post-body">
+        {{.Project.Content}}
+    </div>
+</article>
+{{template "scripts" .}}
+</body>
+</html>
+{{end}}

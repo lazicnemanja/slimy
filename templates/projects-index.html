@@ -1,0 +1,28 @@
+{{define "projects-index.html"}}
+<!DOCTYPE html>
+<html lang="en">
+{{template "head" .}}
+<body>
+{{template "toggle" .}}
+<main class="post">
+    <a href="/" class="post-back">← Back</a>
+
+    <h1 class="post-title" style="margin-bottom: 2.5rem;">Projects</h1>
+
+    <ul class="post-list">
+        {{range .Projects}}
+        <li>
+            <a href="/projects/{{.Slug}}/">{{.Title}}</a>
+            <span class="post-list-meta">
+                {{range .Tags}}
+                <span class="post-tag">{{.}}</span>
+                {{end}}
+            </span>
+        </li>
+        {{end}}
+    </ul>
+</main>
+{{template "scripts" .}}
+</body>
+</html>
+{{end}}

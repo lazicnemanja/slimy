@@ -1,4 +1,4 @@
-module syncobran.com
+module github.com/lazicnemanja/slimy
 
 go 1.22
 
